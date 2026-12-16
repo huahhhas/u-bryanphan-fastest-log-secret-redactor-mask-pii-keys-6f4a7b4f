@@ -72,6 +72,6 @@ const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 const name = readdirSync(inDir).find((f) => f.endsWith('.in'));
 const text = readFileSync(inDir + '/' + name, 'latin1');
 const masked = maskEmails(
-  text.replace(/(?:sk|pk|mfk)_[A-Za-z0-9_-]{12,}/g, '[KEY]')
+  text.replace(/(?:sk|pk|mfk)_[-\w]{12,}/g, '[KEY]')
 ).replace(/\b\d{4}(?:[- ]?\d{4}){3}\b/g, '[CARD]');
 writeFileSync(outDir + '/' + name.slice(0, -3) + '.out', masked, 'latin1');
