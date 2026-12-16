@@ -71,6 +71,7 @@ const inDir = process.env.MAKEFUN_INPUT_DIR || '/input';
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 const name = readdirSync(inDir).find((f) => f.endsWith('.in'));
 const text = readFileSync(inDir + '/' + name, 'latin1');
+// [-\w] is exactly the brief's key-tail charset [A-Za-z0-9_-].
 const masked = maskEmails(
   text.replace(/(?:sk|pk|mfk)_[-\w]{12,}/g, '[KEY]')
 ).replace(/\b\d{4}(?:[- ]?\d{4}){3}\b/g, '[CARD]');
